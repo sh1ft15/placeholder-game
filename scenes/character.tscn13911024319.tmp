@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://boh1tgnkn4tmt"]
+
+[ext_resource type="Script" uid="uid://b201sykn78xju" path="res://scripts/char.gd" id="1_agfs1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_44y0k"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rkhd4"]
+points = PackedVector3Array(-0.5, -1, -0.5, -0.5, -1, 0.5, -0.5, 1, -0.5, 0.5, -1, -0.5, 0.5, -1, 0.5, -0.5, 1, 0.5, 0.5, 1, -0.5, 0.5, 1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lrhn5"]
+albedo_color = Color(0.16924527, 0.1692453, 0.16924527, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_agfs1"]
+material = SubResource("StandardMaterial3D_lrhn5")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.3
+
+[node name="Character" type="CharacterBody3D" groups=["character"]]
+script = ExtResource("1_agfs1")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.4995181, 0)
+mesh = SubResource("BoxMesh_44y0k")
+
+[node name="Coll" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.5, 0)
+shape = SubResource("ConvexPolygonShape3D_rkhd4")
+
+[node name="NavAgent" type="NavigationAgent3D" parent="."]
+
+[node name="ShootTimer" type="Timer" parent="."]
+
+[node name="Muzzle" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52919835, 0.77549624, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Muzzle"]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_agfs1")
+
+[connection signal="velocity_computed" from="NavAgent" to="." method="_on_nav_agent_velocity_computed"]
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

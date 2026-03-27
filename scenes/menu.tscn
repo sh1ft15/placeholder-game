@@ -1,0 +1,172 @@
+[gd_scene load_steps=2 format=3 uid="uid://bo2lvk14x3bs"]
+
+[ext_resource type="Script" uid="uid://bhe5hl8woms1j" path="res://scripts/match_menu.gd" id="1_yqeox"]
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yqeox")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Row" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/Row"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "PLACEHOLDER"
+horizontal_alignment = 1
+
+[node name="Column_1" type="HBoxContainer" parent="CanvasLayer/Row"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="ResetRun" type="Button" parent="CanvasLayer/Row/Column_1"]
+layout_mode = 2
+text = "Restart"
+
+[node name="Round" type="Label" parent="CanvasLayer/Row/Column_1"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Round : 1"
+horizontal_alignment = 1
+
+[node name="Credit" type="Label" parent="CanvasLayer/Row/Column_1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Credit : 0"
+
+[node name="Column_2" type="HBoxContainer" parent="CanvasLayer/Row"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Blueprints" type="PanelContainer" parent="CanvasLayer/Row/Column_2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Row" type="VBoxContainer" parent="CanvasLayer/Row/Column_2/Blueprints"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/Row/Column_2/Blueprints/Row"]
+layout_mode = 2
+text = "BLUEPRINTS"
+
+[node name="List" type="ItemList" parent="CanvasLayer/Row/Column_2/Blueprints/Row"]
+layout_mode = 2
+size_flags_vertical = 3
+fixed_icon_size = Vector2i(30, 30)
+
+[node name="UpgradeTitle" type="Label" parent="CanvasLayer/Row/Column_2/Blueprints/Row"]
+layout_mode = 2
+text = "UPGRADES"
+
+[node name="Upgrades" type="ItemList" parent="CanvasLayer/Row/Column_2/Blueprints/Row"]
+layout_mode = 2
+size_flags_vertical = 3
+fixed_icon_size = Vector2i(30, 30)
+
+[node name="Composition" type="PanelContainer" parent="CanvasLayer/Row/Column_2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Row" type="VBoxContainer" parent="CanvasLayer/Row/Column_2/Composition"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/Row/Column_2/Composition/Row"]
+layout_mode = 2
+text = "TEAM COMPOSITION"
+
+[node name="Members" type="ItemList" parent="CanvasLayer/Row/Column_2/Composition/Row"]
+layout_mode = 2
+size_flags_vertical = 3
+item_count = 1
+fixed_icon_size = Vector2i(30, 30)
+item_0/text = "Select a blueprint"
+item_0/selectable = false
+
+[node name="Summary" type="ItemList" parent="CanvasLayer/Row/Column_2/Composition/Row"]
+layout_mode = 2
+size_flags_vertical = 3
+item_count = 2
+fixed_icon_size = Vector2i(30, 30)
+item_0/text = "Total Units : 0 / 0"
+item_0/selectable = false
+item_1/text = "Total Cost: 0 credits"
+item_1/selectable = false
+
+[node name="BuildActions" type="HBoxContainer" parent="CanvasLayer/Row/Column_2/Composition/Row"]
+layout_mode = 2
+
+[node name="MinSpendBuild" type="Button" parent="CanvasLayer/Row/Column_2/Composition/Row/BuildActions"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Min Spend Build"
+
+[node name="MaxSpendBuild" type="Button" parent="CanvasLayer/Row/Column_2/Composition/Row/BuildActions"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Max Spend Build"
+
+[node name="Clear" type="Button" parent="CanvasLayer/Row/Column_2/Composition/Row/BuildActions"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clear"
+
+[node name="Mission" type="PanelContainer" parent="CanvasLayer/Row/Column_2"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Row" type="VBoxContainer" parent="CanvasLayer/Row/Column_2/Mission"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CanvasLayer/Row/Column_2/Mission/Row"]
+layout_mode = 2
+text = "MISSIONS"
+
+[node name="List" type="ItemList" parent="CanvasLayer/Row/Column_2/Mission/Row"]
+layout_mode = 2
+size_flags_vertical = 3
+item_count = 2
+fixed_icon_size = Vector2i(30, 30)
+item_0/text = "Arena : Square / Minimal Cover"
+item_0/selectable = false
+item_1/text = "Goal : Elimination or Surrender"
+item_1/selectable = false
+
+[node name="Detail" type="ItemList" parent="CanvasLayer/Row/Column_2/Mission/Row"]
+layout_mode = 2
+size_flags_vertical = 3
+item_count = 3
+fixed_icon_size = Vector2i(30, 30)
+item_0/text = "Enemy Strength : 1/5"
+item_0/selectable = false
+item_1/text = "Enemy Archtype : --"
+item_2/text = "Enemy Units : 0"
+
+[node name="Button" type="Button" parent="CanvasLayer/Row/Column_2/Mission/Row"]
+layout_mode = 2
+text = "START"
+
+[node name="ResetRunConfirm" type="ConfirmationDialog" parent="CanvasLayer"]
+title = "Restart"
+ok_button_text = "Reset"
+dialog_text = "Restart current run? This will clear round progress and restore default credit."
+
+[connection signal="pressed" from="CanvasLayer/Row/Column_1/ResetRun" to="." method="_on_reset_run_pressed"]
+[connection signal="item_clicked" from="CanvasLayer/Row/Column_2/Blueprints/Row/List" to="." method="_on_list_item_clicked"]
+[connection signal="item_clicked" from="CanvasLayer/Row/Column_2/Blueprints/Row/Upgrades" to="." method="_on_upgrade_item_clicked"]
+[connection signal="item_clicked" from="CanvasLayer/Row/Column_2/Composition/Row/Members" to="." method="_on_members_item_clicked"]
+[connection signal="pressed" from="CanvasLayer/Row/Column_2/Composition/Row/BuildActions/MinSpendBuild" to="." method="_on_min_spend_build_pressed"]
+[connection signal="pressed" from="CanvasLayer/Row/Column_2/Composition/Row/BuildActions/MaxSpendBuild" to="." method="_on_max_spend_build_pressed"]
+[connection signal="pressed" from="CanvasLayer/Row/Column_2/Composition/Row/BuildActions/Clear" to="." method="_on_clear_pressed"]
+[connection signal="pressed" from="CanvasLayer/Row/Column_2/Mission/Row/Button" to="." method="_on_button_pressed"]
+[connection signal="confirmed" from="CanvasLayer/ResetRunConfirm" to="." method="_on_reset_run_confirmed"]

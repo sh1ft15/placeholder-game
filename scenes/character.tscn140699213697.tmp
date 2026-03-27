@@ -1,0 +1,66 @@
+[gd_scene load_steps=8 format=3 uid="uid://boh1tgnkn4tmt"]
+
+[ext_resource type="Script" uid="uid://b201sykn78xju" path="res://scripts/char.gd" id="1_agfs1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_agfs1"]
+blend_mode = 4
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.03
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_agfs1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_agfs1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lrhn5"]
+albedo_color = Color(0.16924527, 0.1692453, 0.16924527, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_agfs1"]
+material = SubResource("StandardMaterial3D_lrhn5")
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_agfs1"]
+size = Vector3(1, 2, 1)
+
+[node name="Character" type="CharacterBody3D" groups=["character"]]
+script = ExtResource("1_agfs1")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_overlay = SubResource("StandardMaterial3D_agfs1")
+mesh = SubResource("CapsuleMesh_agfs1")
+
+[node name="Coll" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_agfs1")
+
+[node name="NavAgent" type="NavigationAgent3D" parent="."]
+avoidance_enabled = true
+
+[node name="ShootTimer" type="Timer" parent="."]
+
+[node name="Muzzle" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.7071067, -0.7071067, 0, 0.7071067, 0.7071067, 0, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Muzzle"]
+transform = Transform3D(1.9106855e-15, -4.371139e-08, 1, -1, -4.371139e-08, 0, 4.371139e-08, -1, -4.371139e-08, 0, 0, -1)
+mesh = SubResource("CylinderMesh_agfs1")
+
+[node name="HitBox" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="Coll" type="CollisionShape3D" parent="HitBox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0009765625, 1.0220993, 0.0015869141)
+shape = SubResource("BoxShape3D_agfs1")
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+target_position = Vector3(0, 0, -1)
+
+[connection signal="velocity_computed" from="NavAgent" to="." method="_on_nav_agent_velocity_computed"]
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
+[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]

@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://bkm7y1h7p0qj4"]
+
+[ext_resource type="Script" uid="uid://drabul8hqw154" path="res://scripts/particle.gd" id="1_xhxo0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_64ywv"]
+shading_mode = 0
+albedo_color = Color(0.68235296, 0.7882353, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xhxo0"]
+material = SubResource("StandardMaterial3D_64ywv")
+
+[node name="ArmorParticle" type="CPUParticles3D"]
+speed_scale = 2.0
+explosiveness = 0.5
+mesh = SubResource("BoxMesh_xhxo0")
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(1, 1, 1)
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+scale_amount_min = 0.1
+script = ExtResource("1_xhxo0")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

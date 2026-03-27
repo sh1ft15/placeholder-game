@@ -1,0 +1,65 @@
+[gd_scene load_steps=11 format=3 uid="uid://baglgb1nxy1ld"]
+
+[ext_resource type="Script" uid="uid://cd1cqn5d4u5s0" path="res://scripts/main.gd" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://drbbceyh34hpt" path="res://sprites/placeholder.png" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://boh1tgnkn4tmt" path="res://scenes/character.tscn" id="3_sugp2"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o5qli"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_0wfyh"]
+sky_material = SubResource("ProceduralSkyMaterial_o5qli")
+
+[sub_resource type="Environment" id="Environment_sugp2"]
+background_mode = 2
+sky = SubResource("Sky_0wfyh")
+tonemap_mode = 2
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_o5qli"]
+vertices = PackedVector3Array(-4.5, 0.5, -4.5, -4.5, 0.5, 4.5, 4.5, 0.5, 4.5, 4.5, 0.5, -4.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+sample_partition_type = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sugp2"]
+albedo_texture = ExtResource("2_0wfyh")
+uv1_triplanar = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0wfyh"]
+material = SubResource("StandardMaterial3D_sugp2")
+size = Vector2(10, 10)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_o5qli"]
+data = PackedVector3Array(5, 0, 5, -5, 0, 5, 5, 0, -5, -5, 0, 5, -5, 0, -5, 5, 0, -5)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_o5qli")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sugp2")
+
+[node name="Cam" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9125632, 0.4089358, 0, -0.4089358, 0.9125632, 0, 4.126656, 8.997129)
+fov = 30.0
+
+[node name="NavRegion" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_o5qli")
+
+[node name="Plane" type="StaticBody3D" parent="NavRegion"]
+
+[node name="Mesh" type="MeshInstance3D" parent="NavRegion/Plane"]
+mesh = SubResource("PlaneMesh_0wfyh")
+skeleton = NodePath("../..")
+
+[node name="Coll" type="CollisionShape3D" parent="NavRegion/Plane"]
+shape = SubResource("ConcavePolygonShape3D_o5qli")
+
+[node name="Character" parent="." instance=ExtResource("3_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9326649, 0.00048142672, -3.1088939)
+
+[node name="Character2" parent="." instance=ExtResource("3_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5633163, 0.00048142672, 1.6586308)

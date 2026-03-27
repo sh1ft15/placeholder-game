@@ -1,0 +1,211 @@
+[gd_scene load_steps=17 format=3 uid="uid://baglgb1nxy1ld"]
+
+[ext_resource type="Script" uid="uid://cd1cqn5d4u5s0" path="res://scripts/main.gd" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://drbbceyh34hpt" path="res://sprites/placeholder.png" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://dnlg4yx4vpkr3" path="res://scripts/camera.gd" id="2_sugp2"]
+[ext_resource type="Script" uid="uid://nwg8jfwp86ur" path="res://scripts/main_ui.gd" id="4_jyhfs"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o5qli"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_0wfyh"]
+sky_material = SubResource("ProceduralSkyMaterial_o5qli")
+
+[sub_resource type="Environment" id="Environment_sugp2"]
+sky = SubResource("Sky_0wfyh")
+tonemap_mode = 2
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_o5qli"]
+vertices = PackedVector3Array(1.7619038, 0.5, -4.988096, 3.7619038, 0.5, -1.9880962, 5.011904, 0.5, -3.2380962, 3.0119038, 0.5, -6.238096, -13.738096, 0.5, -13.738096, -11.238096, 0.5, -1.9880962, -9.988096, 0.5, -3.2380962, -5.738096, 0.5, -2.9880962, -3.2380962, 0.5, -6.238096, -3.2380962, 0.5, -9.988096, -2.4880962, 0.5, -5.238096, -4.988096, 0.5, -1.9880962, 3.0119038, 0.5, 9.761904, 1.7619038, 0.5, 11.011904, 13.761904, 0.5, 13.761904, -4.988096, 0.5, 1.7619038, -6.238096, 0.5, 3.0119038, -3.2380962, 0.5, 6.011904, -1.9880962, 0.5, 4.761904, -2.4880962, 0.5, 10.761904, -3.2380962, 0.5, 9.761904, -10.488096, 0.5, 2.7619038, -13.738096, 0.5, 13.761904, 3.0119038, 0.5, -9.988096, 9.261904, 0.5, -2.9880962, 3.7619038, 0.5, 1.7619038, -11.238096, 0.5, 1.7619038, 10.011904, 0.5, 1.7619038, 13.761904, 0.5, -13.738096, 10.011904, 0.5, -1.9880962, 2.2619038, 0.5, 5.011904, 4.511904, 0.5, 2.7619038, 8.761904, 0.5, 3.0119038, 3.0119038, 0.5, 6.011904, -1.9880962, 0.5, -11.238096, 2.2619038, 0.5, -10.988096)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(6, 5, 4), PackedInt32Array(8, 7, 9), PackedInt32Array(9, 7, 6), PackedInt32Array(9, 6, 4), PackedInt32Array(11, 7, 10), PackedInt32Array(10, 7, 8), PackedInt32Array(12, 14, 13), PackedInt32Array(18, 17, 15), PackedInt32Array(15, 17, 16), PackedInt32Array(20, 19, 21), PackedInt32Array(21, 19, 22), PackedInt32Array(3, 23, 2), PackedInt32Array(2, 23, 24), PackedInt32Array(0, 1, 25), PackedInt32Array(11, 10, 15), PackedInt32Array(15, 10, 0), PackedInt32Array(15, 0, 18), PackedInt32Array(18, 0, 25), PackedInt32Array(22, 26, 21), PackedInt32Array(17, 20, 16), PackedInt32Array(16, 20, 21), PackedInt32Array(5, 26, 4), PackedInt32Array(4, 26, 22), PackedInt32Array(29, 28, 27), PackedInt32Array(27, 28, 14), PackedInt32Array(29, 24, 28), PackedInt32Array(31, 30, 25), PackedInt32Array(25, 30, 18), PackedInt32Array(32, 27, 12), PackedInt32Array(12, 27, 14), PackedInt32Array(33, 30, 31), PackedInt32Array(31, 32, 33), PackedInt32Array(33, 32, 12), PackedInt32Array(34, 9, 4), PackedInt32Array(19, 13, 22), PackedInt32Array(22, 13, 14), PackedInt32Array(35, 34, 28), PackedInt32Array(28, 34, 4), PackedInt32Array(23, 35, 24), PackedInt32Array(24, 35, 28)]
+sample_partition_type = 2
+agent_radius = 1.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sugp2"]
+albedo_texture = ExtResource("2_0wfyh")
+uv1_triplanar = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_0wfyh"]
+material = SubResource("StandardMaterial3D_sugp2")
+size = Vector2(30, 30)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_sugp2"]
+points = PackedVector3Array(15.238096, 0.23809525, 15.238096, -15.238096, -0.23809525, -15.238096, -15.238096, 0.23809525, -15.238096, 15.238096, -0.23809525, -15.238096, -15.238096, -0.23809525, 15.238096, -15.238096, 0.23809525, 15.238096, 15.238096, 0.23809525, -15.238096, 15.238096, -0.23809525, 15.238096)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wfyh"]
+albedo_color = Color(0.42352942, 0.8117647, 1, 1)
+albedo_texture = ExtResource("2_0wfyh")
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_0wfyh"]
+material = SubResource("StandardMaterial3D_0wfyh")
+size = Vector3(2, 5, 2)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0wfyh"]
+points = PackedVector3Array(1.5, 2.447556, 1.5, -1.5, -2.4735937, -1.5, 1.5, -2.447556, -1.484127, -1.5, 2.4735937, -1.5, -1.484127, -2.447556, 1.5, 1.5, 2.447556, -1.484127, 1.5, -2.447556, 1.5, -1.484127, 2.447556, 1.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jyhfs"]
+points = PackedVector3Array(1.5, 2.447556, 1.5, -1.5, -2.4735937, -1.5, 1.5, -2.447556, -1.484127, -1.5, 2.4735937, -1.5, -1.484127, -2.447556, 1.5, 1.5, 2.447556, -1.484127, 1.5, -2.447556, 1.5, -1.484127, 2.447556, 1.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyhfs"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_o5qli")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_color = Color(0.53012896, 0.7875803, 0.9714946, 1)
+light_energy = 0.3
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sugp2")
+
+[node name="Camera" type="Node3D" parent="."]
+script = ExtResource("2_sugp2")
+
+[node name="Cam" type="Camera3D" parent="Camera"]
+transform = Transform3D(1, 0, 0, 0, 0.58583516, 0.8104303, 0, -0.8104303, 0.58583516, 0, 16.9568, 15.580458)
+fov = 57.0
+
+[node name="NavRegion" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_o5qli")
+
+[node name="Plane" type="StaticBody3D" parent="NavRegion"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="NavRegion/Plane"]
+mesh = SubResource("PlaneMesh_0wfyh")
+skeleton = NodePath("../..")
+
+[node name="Coll" type="CollisionShape3D" parent="NavRegion/Plane"]
+shape = SubResource("ConvexPolygonShape3D_sugp2")
+
+[node name="Obs_1" type="StaticBody3D" parent="NavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="NavRegion/Obs_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_0wfyh")
+
+[node name="Coll" type="CollisionShape3D" parent="NavRegion/Obs_1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("ConvexPolygonShape3D_0wfyh")
+
+[node name="Obs_2" type="StaticBody3D" parent="NavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="NavRegion/Obs_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_0wfyh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavRegion/Obs_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("ConvexPolygonShape3D_jyhfs")
+
+[node name="Obs_3" type="StaticBody3D" parent="NavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="NavRegion/Obs_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_0wfyh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavRegion/Obs_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("ConvexPolygonShape3D_jyhfs")
+
+[node name="Obs_4" type="StaticBody3D" parent="NavRegion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="NavRegion/Obs_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("BoxMesh_0wfyh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavRegion/Obs_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("ConvexPolygonShape3D_jyhfs")
+
+[node name="SpawnTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("4_jyhfs")
+
+[node name="Margin" type="MarginContainer" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+
+[node name="Row" type="VBoxContainer" parent="UI/Margin"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Col_1" type="HBoxContainer" parent="UI/Margin/Row"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Margin/Row/Col_1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0.3137255, 1)
+text = "BLUE : "
+
+[node name="Value" type="Label" parent="UI/Margin/Row/Col_1"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0.3137255, 1)
+text = "100"
+
+[node name="Col_2" type="HBoxContainer" parent="UI/Margin/Row"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Margin/Row/Col_2"]
+layout_mode = 2
+text = "RED : "
+
+[node name="Value" type="Label" parent="UI/Margin/Row/Col_2"]
+layout_mode = 2
+text = "100"
+
+[node name="Panel" type="Panel" parent="UI/Margin"]
+custom_minimum_size = Vector2(500, 250)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_jyhfs")
+
+[node name="Row" type="VBoxContainer" parent="UI/Margin/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/Margin/Panel/Row"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Post Match"
+horizontal_alignment = 1
+
+[node name="List" type="ItemList" parent="UI/Margin/Panel/Row"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Button" type="Button" parent="UI/Margin/Panel/Row"]
+layout_mode = 2
+text = "Return to Main"
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="pressed" from="UI/Margin/Panel/Row/Button" to="UI" method="_on_button_pressed"]

@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://crem4xdu6h2f5"]
+
+[ext_resource type="Script" uid="uid://bwnthrjt1xabx" path="res://scripts/bullet.gd" id="1_y25gk"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mkf8s"]
+friction = 0.5
+bounce = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mkf8s"]
+blend_mode = 4
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.01
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y25gk"]
+albedo_color = Color(0.94286823, 0.76812875, 0.1389324, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_h1aey"]
+material = SubResource("StandardMaterial3D_y25gk")
+radius = 0.12
+height = 0.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mkf8s"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[node name="Bullet" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 6
+physics_material_override = SubResource("PhysicsMaterial_mkf8s")
+script = ExtResource("1_y25gk")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(3.5527137e-15, -5.9604645e-08, -1, -1, -4.371139e-08, 0, -4.371139e-08, 1, -5.9604645e-08, 0, 0, 0)
+material_overlay = SubResource("StandardMaterial3D_mkf8s")
+mesh = SubResource("CapsuleMesh_h1aey")
+skeleton = NodePath("../..")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="Coll" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_mkf8s")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

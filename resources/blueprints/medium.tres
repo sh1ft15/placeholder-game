@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CharacterBlueprint" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/char_blueprint.gd" id="1_blueprint"]
+
+[resource]
+script = ExtResource("1_blueprint")
+id = "medium"
+name = "Medium Frame"
+spawn_cost = 20
+stats = {
+"aim_speed": 8.0,
+"armor": 8,
+"bullet_count": 6,
+"detect_range": 8.5,
+"evasion_chance": 0.45,
+"fire_rate": 1.0,
+"health": 12,
+"move_speed": 4.0,
+"reload_time": 2.0,
+"shoot_range": 6.5
+}

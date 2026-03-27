@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CharacterBlueprint" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/char_blueprint.gd" id="1_blueprint"]
+
+[resource]
+script = ExtResource("1_blueprint")
+id = "heavy"
+name = "Heavy Frame"
+spawn_cost = 35
+stats = {
+"aim_speed": 5.5,
+"armor": 18,
+"bullet_count": 14,
+"detect_range": 7.0,
+"evasion_chance": 0.10,
+"fire_rate": 0.75,
+"health": 22,
+"move_speed": 2.8,
+"reload_time": 3.4,
+"shoot_range": 6.0
+}
